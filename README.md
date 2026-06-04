@@ -8,6 +8,8 @@ with no access to the key itself. A hands-on **AI + embedded + hardware security
 
 🎓 **New to side-channel attacks?** Start with the beginner's guide: [`docs/LEARNING.md`](docs/LEARNING.md) (plain-language, step by step, no prior background needed).
 
+📄 **Two-page illustrated primer (PDF):** [`docs/primer/simple-attack-and-defense.pdf`](docs/primer/simple-attack-and-defense.pdf) (how a key leaks and how masking stops it, with diagrams).
+
 📄 **Full US1 walkthrough** (goal, how to run, how to test, what to expect, how it was achieved): [`docs/US1_AES_KEY_RECOVERY.md`](docs/US1_AES_KEY_RECOVERY.md)
 
 ### Results (the writeup)
