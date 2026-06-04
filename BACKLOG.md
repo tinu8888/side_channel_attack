@@ -84,6 +84,57 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · ⚠️ = known macOS go
   resolves. Primer source unchanged, so the PDF did not need rebuilding. Humanizer pass: edited
   prose clean, zero em/en dashes across all docs.
 
+## Phase 8: Masking test suite (data stays SAFE and stays RECOVERABLE)
+
+Goal: prove two things together, not just one. (A) Correctness: after masking, the original
+data is still fully recoverable (encrypt then decrypt returns the exact plaintext, and the
+masked ciphertext equals standard AES). (B) Safety: the secret key does not leak (the attacks
+fail). A pass requires BOTH to hold at once. New tests go in `tests/`; new checks reuse the
+saved masked traces in `traces/` and results in `results/` (no hardware needed for the analysis
+parts). Requested 2026-06-04.
+
+### Group A - correctness (we get the original data back)
+- [ ] **8.1** Masked encrypt equals standard AES. For >=1000 random (key, plaintext) pairs, each
+  with a fresh random mask seed, assert `masked_encrypt(pt, key) == reference_AES(pt, key)`.
+  (Extends the existing FIPS-197 host test to random inputs.) File: `tests/test_masked_correctness.py`.
+- [ ] **8.2** Roundtrip recovery (THE key check the user asked for). For >=1000 random cases,
+  assert `AES_decrypt(masked_encrypt(pt, key), key) == pt`. This proves the masked chip's output
+  is a valid AES ciphertext and the original data comes back unchanged.
+- [ ] **8.3** Output is independent of the mask. For one fixed (pt, key), run the masked encrypt
+  with many different random masks and assert every ciphertext is identical (mask must not change
+  the result).
+- [ ] **8.4** On-hardware data recovery. Decrypt every ciphertext stored in
+  `traces/masked_fixedkey.npz` and `traces/masked_randomkey.npz` and assert each equals the
+  recorded plaintext for its (per-row) key. Confirms data captured on the real Nano decrypts back
+  to the original.
+- [ ] **8.5** Masked vs unprotected give the same ciphertext. For matched (pt, key), assert the
+  masked-firmware ciphertext equals the unprotected-firmware ciphertext (interoperability: a
+  normal chip can decrypt what the masked chip encrypted, and vice versa).
+
+### Group B - safety (the key does not leak)
+- [ ] **8.6** CPA fails on masked. Assert `results/cpa_aes-masked.json` has
+  `traces_to_rank0 == null`, `recovered_key != known_key`, and final mean key rank well above 0
+  (key not recovered within the full 5000-trace budget). Encode as a regression test.
+- [ ] **8.7** CNN fails on masked. Same assertions for `results/cnn_aes-masked.json`, plus
+  per-byte validation accuracy at chance level (about 1/256), i.e. the model learned no leakage.
+- [ ] **8.8** First-order leakage is gone. Compute a first-order leakage metric (SNR or the
+  correlation of `HW(Sbox(pt XOR key))` against each masked sample) and assert it is near zero
+  and far below the unprotected baseline. Direct evidence the single-point leak was removed, not
+  just that one attack happened to miss.
+- [ ] **8.9** Same attack code, both targets. Run the identical CPA + CNN pipeline on the
+  unprotected traces (must recover the key) and the masked traces (must fail). Proves the
+  difference is the masking, not a change in the attack.
+
+### Group C - the combined claim
+- [ ] **8.10** Safe AND correct, together. One report/test that asserts BOTH at once for the
+  masked target: the roundtrip recovers the original data (8.2/8.4) AND the attacks fail
+  (8.6/8.7). Emit a short `results/masking_verdict.json` summarizing both so the headline claim
+  ("data is protected and still fully recoverable") is backed by a single artifact.
+- [ ] **8.11** Mask freshness / no accidental fixed mask. Verify masks actually vary per
+  encryption (e.g. the masked intermediate at a fixed sample is not constant across traces, and
+  no fixed mask value would have made an attack succeed). Guards against a broken PRNG silently
+  weakening the defense.
+
 ---
 
 ## Notes / blockers
