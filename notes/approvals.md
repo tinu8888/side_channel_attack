@@ -49,6 +49,12 @@ into the capture manifest so datasets are auditable.
 |------|--------|-------------------|--------|
 | 2026-06-02 | T032 bulk capture (masked) | User: "go ahead with the full US3 result". Drive the masked-flashed CW-Nano to capture a fixed-key attack set (N=5000, key `000102…0f`, random plaintexts) -> `traces/masked_fixedkey.npz` and a random-key profiling set (N=5000) -> `traces/masked_randomkey.npz`, with manifests; then run CPA + CNN on the masked traces (no hardware) for the US3 before/after result. | **Capture OK, both sets.** `traces/masked_fixedkey.npz` (N=5000, fixed key `000102…0f`, random plaintexts; `validate` ok=True, fixed_key=True; 279s) and `traces/masked_randomkey.npz` (N=5000, random keys; `validate` ok=True, fixed_key=False; 448s), ~100 MB each + manifests, firmware_hash `9e609055…0927`. Every captured ciphertext matched AES128(pt,key) (capture_trace verifies inline), confirming the masked firmware encrypts correctly throughout. Scope disconnected after. No retry-loop. Attacks (CPA + CNN) run separately on saved traces (no hardware). |
 
+### 2026-06-04-live-roundtrip-masked
+
+| Date | Action | What was approved | Result |
+|------|--------|-------------------|--------|
+| 2026-06-04 | live masked encrypt + host decrypt roundtrip (Phase 8.4 on fresh data) | User: "go ahead and run this using agents teams, i have connected the hardware". Connect the CW-Nano (currently running the masked firmware), capture ~16 fresh masked encryptions with random plaintexts (fixed key `000102…0f`), confirm each on-chip ciphertext is correct AES, then decrypt each on the host and confirm it returns the original plaintext. Small live verification, not a bulk capture. | **PASS.** Connected via the fixed `capture.connect()` (default_setup), reset, ran 16 live masked encryptions with random plaintexts (fixed key `000102…0f`). On-chip ciphertext correct (== reference AES): 16/16. Host decrypt (`dlsca.aes_ref.aes128_decrypt_block`) recovered the original plaintext: 16/16. Confirms on real silicon that the masked chip's output is valid AES and the original data is fully recoverable. Scope disconnected after. |
+
 <!--
 How to add an entry:
   1. A human explicitly authorizes the exact action (not "approve all").
