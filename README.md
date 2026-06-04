@@ -82,6 +82,8 @@ thousands of cases and live on the board (16 out of 16 fresh encryptions decrypt
 
 ## How to run and test it
 
+👉 **Step-by-step runbook with every command and what to expect:** [`docs/RUN_STEPS.md`](docs/RUN_STEPS.md)
+
 **You need:** macOS or Linux, Python 3.9 to 3.11, and a C compiler (`cc`, `clang`, or `gcc`)
 for the masked-firmware host tests. A ChipWhisperer-Nano is only needed if you want to capture
 fresh power traces (see the note below).
