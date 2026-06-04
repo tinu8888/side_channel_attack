@@ -72,10 +72,22 @@ make -C "$CW_FW_DIR/simpleserial-aes" \
   EXTRA_VPATH="$(pwd)/src" EXTRA_INC="$(pwd)/src"
 ```
 
-> The kit Makefile may need a one-line `EXTRA_SRC`/`EXTRA_VPATH` hook (or copy the two `src/*.c`
-> + `.h` into a `simpleserial-aes` build dir) since command-line `SRC=` does not append. This
-> hex-producing build is the immediate next step and is still **non-gated** (compile only).
-> Record the resulting `simpleserial-aes-CWNANO.hex` sha256 before any flash.
+> Command-line `SRC=` does not append in the kit Makefile, so in practice this was built via a
+> tiny wrapper makefile in the `simpleserial-aes` dir (`SRC += dlsca_masked_aes.c dlsca_aes_indep.c`
+> plus `VPATH`/`EXTRAINCDIRS` pointing back to `src/`, then `include Makefile`). Non-gated (compile only).
+
+Result (recorded): the full firmware links and fits the CW-Nano's STM32F0 comfortably:
+
+| Whole firmware (PLATFORM=CWNANO) | Used | Capacity | Percent |
+|----------------------------------|------|----------|---------|
+| ROM (flash) | 5864 B | 32 KB | **17.90%** |
+| RAM | 1872 B | 4 KB | **45.70%** |
+
+For comparison the unprotected build is ROM 18.41% / RAM 58.98%; the masked build is actually
+smaller in both, because our S-box stays `const` in flash instead of being copied to RAM. The
+artifact is `simpleserial-aes-CWNANO-masked.hex`, sha256
+`9e6090554f31faf2e51611dfd20efd8fd1d33aacef4672c6e5717dd69cf40927` (5863 bytes flashed). Record
+the sha256 before any flash.
 
 ## Step 4 - on-target (each step human-approved, Constitution I)
 

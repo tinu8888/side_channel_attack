@@ -37,7 +37,7 @@ saved artifact:
 | Own masked AES is functionally exact (FIPS-197 across 100k mask seeds) | `firmware/aes-masked/test/test_masked_host.c`, `firmware/aes-masked/BUILD.md` |
 | Own masked AES builds + fits the M0 (ROM 17.9%, RAM 45.7%) | `firmware/aes-masked/BUILD.md` |
 | Masked firmware flashed + HIL-verified on chip (ciphertext `69c4e0d8..b4c55a`) | `notes/approvals.md#2026-06-02-flash-masked` |
-| Masked build keeps identical simpleserial + trigger contract (attacks re-run unchanged) | `firmware/aes-masked/src/dlsca_aes_indep.c`, `contracts/simpleserial-protocol.md` |
+| Masked build keeps identical simpleserial + trigger contract (attacks re-run unchanged) | `firmware/aes-masked/src/dlsca_aes_indep.c`, `specs/001-dlsca-aes-key-recovery/contracts/simpleserial-protocol.md` |
 | Masked trace sets captured (N=5000 fixed-key + random-key), ciphertexts verified | `traces/masked_fixedkey.manifest.json`, `traces/masked_randomkey.manifest.json`, `notes/approvals.md#2026-06-02-capture-masked` |
 | Pass/fail bar = neither attack reaches rank 0 within 10× the unprotected budget | `specs/001-dlsca-aes-key-recovery/spec.md` (US3 acceptance) |
 | Unprotected budgets to beat = ~100 (CPA), ~12 (CNN) | `results/cpa_aes-unprotected.json`, `results/cnn_aes-unprotected.json` |

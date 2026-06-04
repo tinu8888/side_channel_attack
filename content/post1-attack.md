@@ -158,10 +158,9 @@ For the full CPA walkthrough (setup, how to run it, what to expect, how it was b
 An attack-only writeup would miss the point. The reason to understand leakage this precisely
 is to stop it. Part 2 covers **first-order Boolean masking**: split each sensitive
 intermediate into randomized shares so that no single point in the trace correlates with the
-secret, which is exactly the link both of these attacks depend on. The plan is to re-run this
-same CPA and CNN against a masked target and show they fail to reach rank 0 within a generous
-trace budget. That part is currently pending hardware. The honest status is in
-[Part 2](post2-defense.md).
+secret, which is exactly the link both of these attacks depend on. I re-ran this same CPA and
+CNN against a masked target on the same board, and both fail to reach rank 0 even at 5000
+traces. The measured before/after is in [Part 2](post2-defense.md).
 
 ---
 

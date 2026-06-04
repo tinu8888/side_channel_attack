@@ -72,6 +72,18 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · ⚠️ = known macOS go
 - [ ] **6.3** Draft Post 1 (the attack) and Post 2 (the defense).
 - [ ] **6.4** Write a clean repo README so people can follow along.
 
+## Phase 7: Documentation correctness QA
+- [x] **7.1** Team fact-check pass (done 2026-06-03): three reviewer agents verified every
+  claim/number/figure in the public and teaching docs (primer md/tex, `docs/LEARNING.md`,
+  `README.md`, `content/post1-attack.md`, `content/post2-defense.md`, `content/TRACEABILITY.md`)
+  against ground truth (`results/*.json`, `src/dlsca/` code, `firmware/aes-masked/`,
+  `notes/approvals.md`). Primer and LEARNING.md verified fully correct (no changes). Fixes: (a)
+  removed stale "pending hardware" text in `post1-attack.md` that contradicted the completed US3;
+  (b) corrected a broken `contracts/` path in `TRACEABILITY.md`; (c) added the whole-firmware fit
+  numbers (ROM 17.90% / RAM 45.70%) to `firmware/aes-masked/BUILD.md` so the traceability citation
+  resolves. Primer source unchanged, so the PDF did not need rebuilding. Humanizer pass: edited
+  prose clean, zero em/en dashes across all docs.
+
 ---
 
 ## Notes / blockers
