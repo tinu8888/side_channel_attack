@@ -71,8 +71,8 @@ all and the right key byte pokes up above the rest.
 
 \fig{img/fig2_attack.png}{0.92}
 
-On a real board, this pulled out the entire key from about a hundred measurements. A
-neural-network version of the same trick did it in roughly a dozen.
+On a real board, this pulled out the entire key from about 100 measurements. A
+neural-network version of the same trick did it in roughly 12.
 
 \section{The fix: masking}
 
@@ -87,13 +87,44 @@ handles is different every time because of the random mask. To someone watching 
 just noise. And here is the neat part: the random number cancels itself out at the end, so the
 encryption still spits out the correct answer. You get the protection for free.
 
+\section{Getting your data back}
+
+A fair question at this point: if the chip scrambled everything with a random number, how does
+anyone ever read the message back? The answer is simpler than you might expect.
+
+\fig{img/fig5_recover.png}{0.98}
+
+The mask never leaves the chip. The chip puts the mask on while it works, then takes it off again
+right before the ciphertext goes out the door. That works because XOR-ing the same byte twice
+brings you back to where you started. Hide \texttt{0x83} with the mask \texttt{0x5C} and you get
+\texttt{0xDF}. XOR that same \texttt{0x5C} back in and you are back to \texttt{0x83}. So the
+ciphertext that actually leaves the chip is a completely normal AES ciphertext, exactly as if
+masking had never been used.
+
+That means decryption is just plain AES decryption with the key. You do not need the mask, and you
+do not even need to know masking was switched on. The key alone gets the original data back.
+
+The masks are private and disposable. The only thing the two sides share is the key. Each chip
+rolls its own random masks to hide its own power leakage, then throws them away. They are never
+stored and never sent anywhere. This is not like a one-time pad, where both ends have to share a
+matching list of random bytes.
+
+There is one fiddly step. The S-box is a nonlinear lookup, so the chip cannot just hand it a masked
+byte and peel the mask off afterward with the normal table. Instead it builds a small masked copy of
+the lookup table for that one step, so once the mask comes off the value lines up with the regular
+S-box result.
+
 \section{Did it work?}
 
 It did. With masking switched on, the same two attacks ran again on the same chip. Neither could
-find the key, even after thousands of measurements, far past what it took to crack the
-unprotected chip.
+find the key, even after 5000 measurements, far past what it took to crack the unprotected chip.
 
 \fig{img/fig4_result.png}{0.95}
+
+We also checked the other half: that the data still comes back out clean. The masked chip's output
+decrypts to the exact original message every time. We confirmed it in software across thousands of
+cases, and live on the real board, where 16 out of 16 fresh encryptions decrypted right back to
+their starting plaintext. So the data is both protected and fully recoverable.
 
 \section{The honest bottom line}
 
