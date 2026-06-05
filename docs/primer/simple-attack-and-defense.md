@@ -1,5 +1,7 @@
 # How a secret key leaks from a chip, and one simple way to stop it
 
+**Vivek Tiwari** · [linkedin.com/in/vhtiwari](https://www.linkedin.com/in/vhtiwari) · June 2026
+
 ![The ChipWhisperer-Nano used for the measurements in this document](img/setup_photo.jpg)
 
 *The ChipWhisperer-Nano used for the measurements in this document.*
