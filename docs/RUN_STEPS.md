@@ -87,11 +87,39 @@ before/after figure to be written. This needs `traces/masked_fixedkey.npz` and
 
 ## 7. Reproduce the attack on the unprotected target (needs the saved traces)
 
-Open these notebooks and choose Run All:
+These are Jupyter notebooks, not scripts. Do not type the `.ipynb` path as a command. If you do,
+you get `zsh: permission denied: notebooks/02_cpa_baseline.ipynb`, because a notebook is a file
+you open in Jupyter, not a program you execute. Use one of the two ways below.
+
+Make sure the environment is active first:
+```bash
+source .venv/bin/activate
 ```
-notebooks/02_cpa_baseline.ipynb   -> recovers the key in about 100 traces (CPA)
-notebooks/03_cnn_dlsca.ipynb      -> recovers the key in about 12 traces (CNN)
+
+Option A, in the browser (JupyterLab):
+```bash
+jupyter lab
 ```
+This opens JupyterLab in your browser. In the file panel on the left, double-click
+`notebooks/02_cpa_baseline.ipynb` to open it, then in the top menu choose `Run` then
+`Run All Cells`. Do the same for `notebooks/03_cnn_dlsca.ipynb`. When you are done, go back to the
+terminal and press `Ctrl+C` to stop the Jupyter server.
+
+Expect notebook 02 to recover the key in about 100 traces (CPA) and notebook 03 in about 12
+traces (CNN).
+
+Option B, from the terminal (no browser; runs every cell and saves the outputs back into the
+notebook):
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_cpa_baseline.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_cnn_dlsca.ipynb
+```
+If it finishes with no error, the run worked. Open the notebook afterward to see the recovered
+key and the trace counts, or look at the figures written under `results/` (for example
+`results/cpa_ge_curve.png` and `results/cnn_ge_curve.png`).
+
+Both options need `traces/unprotected_fixedkey.npz` (notebook 03 also needs the random-key set).
+See the note on power traces at the bottom.
 
 ## 8. Optional: live roundtrip on the ChipWhisperer-Nano (hardware)
 
