@@ -96,6 +96,25 @@ decrypts to the exact original message every time. We confirmed it in software a
 cases, and live on the real board, where 16 out of 16 fresh encryptions decrypted right back to
 their starting plaintext. So the data is both protected and fully recoverable.
 
+## The real measurements behind this
+
+Everything above is the simple version. Here is the actual data from the board.
+
+The leak, measured. At the moment the chip handles the secret value, the more 1-bits that value
+has, the more power the chip draws. This straight line is the leak the attack relies on.
+
+![Power vs Hamming weight, measured on the chip](img/real1_leak.png)
+
+Recovering the key. This is how the key rank falls to zero as we feed in more measurements. The
+classic attack gets there in about 100, the small neural network in about 12.
+
+![Traces needed to recover the key](img/real2_recover.png)
+
+With masking on. The same two attacks now flatten out and never reach the key, even after 5000
+measurements.
+
+![Before and after masking](img/real3_defense.png)
+
 ## The honest bottom line
 
 A running chip quietly leaks hints about its secrets through its power, and that is enough to
