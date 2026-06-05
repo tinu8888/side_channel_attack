@@ -60,8 +60,8 @@ encryption still spits out the correct answer. You get the protection for free.
 
 ## Getting your data back
 
-A fair question at this point: if the chip scrambled everything with a random number, how does
-anyone ever read the message back? The answer is simpler than you might expect.
+If the chip scrambled everything with a random number, how does anyone read the original message
+back?
 
 ![Encrypt on chip, normal ciphertext out, decrypt with the key](img/fig5_recover.png)
 
