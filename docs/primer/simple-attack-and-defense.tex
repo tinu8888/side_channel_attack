@@ -25,19 +25,24 @@
 {\large\color{soft} and one simple way to stop it}
 \end{center}
 
-\vspace{0.4em}
+\vspace{0.5em}
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{img/setup_photo.jpg}\\[0.3em]
+{\small\color{soft} The ChipWhisperer-Nano used for the measurements in this document.}
+\end{center}
+
+\vspace{0.5em}
 
 This document shows how a secret AES key can be recovered from a chip by measuring its power,
 and how a countermeasure called masking blocks that attack. The results were measured on a
 ChipWhisperer-Nano board.
 
-\section{The idea in one line}
+\section{The idea}
 
 When a chip encrypts something, the amount of power it draws shifts depending on the data it is
 working on. Watch that power closely and you can work backwards to the secret key. You never have
 to break the math.
-
-\section{The one moment that matters}
 
 AES does a lot of steps. The attack only cares about one of them. Early on, the chip takes a byte
 of your message, mixes it with a byte of the secret key, and pushes the result through a fixed

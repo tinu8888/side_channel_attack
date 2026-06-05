@@ -1,5 +1,9 @@
 # How a secret key leaks from a chip, and one simple way to stop it
 
+![The ChipWhisperer-Nano used for the measurements in this document](img/setup_photo.jpg)
+
+*The ChipWhisperer-Nano used for the measurements in this document.*
+
 This document shows how a secret AES key can be recovered from a chip by measuring its power,
 and how a countermeasure called masking blocks that attack. The results were measured on a
 ChipWhisperer-Nano board.
