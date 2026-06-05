@@ -1,8 +1,8 @@
 # How a secret key leaks from a chip, and one simple way to stop it
 
-This is a plain-language walk through a real result: reading an AES secret key out of a chip by
-watching its electricity, then blocking that same attack with a small trick called masking. You
-do not need any background to follow it.
+This document shows how a secret AES key can be recovered from a chip by measuring its power,
+and how a countermeasure called masking blocks that attack. The results were measured on a
+ChipWhisperer-Nano board.
 
 ## The idea in one line
 
