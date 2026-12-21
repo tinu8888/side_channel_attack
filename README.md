@@ -1,5 +1,9 @@
 # How a secret key leaks from a chip, and one simple way to stop it
 
+[![CI](https://github.com/tinu8888/side_channel_attack/actions/workflows/ci.yml/badge.svg)](https://github.com/tinu8888/side_channel_attack/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/tinu8888/side_channel_attack)](https://github.com/tinu8888/side_channel_attack/releases)
+
 Recover a secret AES-128 key from a chip's **power consumption** with no access to the key
 itself, then block that same attack with a small countermeasure called masking. A hands-on
 project in AI, embedded systems, and hardware security, done end to end on a real board.
@@ -146,6 +150,10 @@ notes/         the lab record, including the hardware-approval log
 ChipWhisperer-Nano (the capture board with an onboard STM32F0 / Cortex-M0 target). A MacBook
 trains the neural network on its GPU. The masking countermeasure is our own AES written in C for
 the Cortex-M0, because the kit's masked AES targets larger chips (Cortex-M4 or AVR).
+
+## Contributing
+
+Contributions are welcome, including TVLA leakage tests, additional Cortex-M targets, trace analysis improvements, and docs. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup and how to run the host-side Python and C tests without hardware.
 
 ## References
 
